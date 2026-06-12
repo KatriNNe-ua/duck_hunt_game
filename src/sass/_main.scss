@@ -1,0 +1,76 @@
+@use "./mixins" as *;
+
+/* Основні стилі */
+body {
+	font-family: "Lufga", sans-serif;
+	font-weight: 500;
+	color: var(--dark-color);
+}
+
+.wrapper {
+	min-height: 100%;
+	overflow: clip; /* clip */
+
+	display: flex;
+	flex-direction: column;
+
+
+
+}
+
+.wrapper > main {
+	flex-grow: 1;
+}
+
+.main {
+	min-height: 100svh;
+	position: relative;
+	&__bg {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+
+		& img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: top;
+			// filter: blur(4px) brightness(0.6);
+		}
+	}
+}
+
+.filter-bg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		backdrop-filter: blur(toRem(4));
+		background: var(--bg-dark-color-01);
+	}
+}
+
+//=========================================================================
+.loader {
+  width: toRem(80);
+  --b: 10px; 
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: toRem(1);
+  background: conic-gradient(#0000 10%,#f1eff0) content-box;
+  -webkit-mask:
+    repeating-conic-gradient(#0000 0deg,#000 1deg 20deg,#0000 21deg 36deg),
+    radial-gradient(farthest-side,#0000 calc(100% - var(--b) - toRem(1)),#000 calc(100% - var(--b)));
+  -webkit-mask-composite: destination-in;
+          mask-composite: intersect;
+  animation:l4 1s infinite steps(10);
+}
+@keyframes l4 {to{transform: rotate(1turn)}}

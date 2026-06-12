@@ -1,0 +1,328 @@
+@use "./mixins" as *;
+
+.full {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	padding: toRem(100) toRem(15);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	&__block {
+		position: relative;
+		@include adaptiveValue("padding-inline", 100, 50);
+		@include adaptiveValue("padding-block", 50, 25);
+		background-color: var(--bg-light-color-03);
+		border-radius: toRem(8);
+		backdrop-filter: blur(toRem(7));
+		box-shadow:
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15);
+	}
+	&__title {
+		font-weight: 600;
+		text-align: center;
+		@include adaptiveValue("font-size", 100, 50);
+		&--small {
+			@include adaptiveValue("font-size", 50, 25);
+		}
+	}
+	&__loader {
+		position: relative;
+	}
+}
+//================================
+.start {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	padding: toRem(100) toRem(15);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	&__block {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+		@include adaptiveValue("gap", 30, 15);
+		@include adaptiveValue("padding", 30, 15);
+		background-color: var(--bg-light-color-01);
+		border-radius: toRem(8);
+		backdrop-filter: blur(toRem(7));
+		box-shadow:
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15);
+		border: toRem(1) solid var(--accent-color);
+	}
+	&__inner {
+		display: flex;
+		width: 100%;
+		justify-content: space-between;
+		align-items: center;
+		gap: toRem(10);
+		@include adaptiveValue("font-size", 30, 18);
+	}
+	&__label {
+		display: block;
+		font-weight: 800;
+	}
+	&__input {
+		align-self: flex-start;
+		flex: 0 0 toRem(100);
+		background-color: var(--bg-light-color-03);
+		border-radius: toRem(8);
+		max-width: 100%;
+		@include adaptiveValue("padding-inline", 30, 15);
+		@include adaptiveValue("padding-block", 15, 10);
+		box-shadow:
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15);
+		transition: background-color 0.3s;
+		@media (any-hover: hover) {
+			&:hover {
+				background-color: var(--grey-color);
+			}
+		}
+	}
+
+	&__btn {
+		position: relative;
+		@include adaptiveValue("padding-inline", 80, 40);
+		@include adaptiveValue("padding-block", 50, 25);
+		@include adaptiveValue("font-size", 100, 50);
+		background-color: var(--bg-light-color-03);
+		border-radius: toRem(8);
+		backdrop-filter: blur(toRem(7));
+		box-shadow:
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15);
+		transition: background-color 0.3s;
+		&::before {
+			content: "";
+			position: absolute;
+			top: toRem(20);
+			right: toRem(20);
+			width: toRem(80);
+			height: toRem(40);
+			background: url("/image/duck.webp") center center/contain no-repeat;
+			opacity: 0;
+			transition: opacity 0.3s;
+		}
+		@media (any-hover: hover) {
+			&:hover {
+				background-color: var(--grey-color);
+				&::before {
+					opacity: 1;
+				}
+			}
+		}
+	}
+}
+//=================================
+.game {
+	width: 100%;
+	min-height: 100svh;
+
+	&__block {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		inset: 0;
+		cursor:
+			url("/image/target.png") 16 16,
+			crosshair;
+	}
+	&__field {
+		position: relative;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 70%;
+		z-index: 5;
+	}
+	&__result {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		text-align: center;
+		gap: toRem(10);
+		@include adaptiveValue("padding", 30, 15);
+		background-color: var(--bg-light-color-01);
+		border-radius: toRem(8);
+		backdrop-filter: blur(toRem(7));
+		box-shadow:
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15);
+		@include adaptiveValue("font-size", 70, 30);
+		&--position {
+			position: absolute;
+			bottom: toRem(15);
+			right: toRem(15);
+			z-index: 3;
+		}
+	}
+	&__item {
+		@include adaptiveValue("padding-block", 50, 25);
+		@include adaptiveValue("min-width", 200, 70);
+		background-color: var(--bg-light-color-03);
+		border-radius: toRem(8);
+		backdrop-filter: blur(toRem(7));
+		box-shadow:
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15);
+	}
+	// .game__end
+
+	&__end {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	&__content {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+		@include adaptiveValue("gap", 30, 15);
+		@include adaptiveValue("padding", 50, 15);
+		background-color: var(--bg-light-color-01);
+		border-radius: toRem(8);
+		backdrop-filter: blur(toRem(7));
+		box-shadow:
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15);
+		border: toRem(1) solid var(--accent-color);
+		animation: endAnim 1s linear forwards;
+	}
+	// .game__title
+
+	&__title {
+		@include adaptiveValue("font-size", 100, 50);
+	}
+
+	// .game__btns
+
+	&__btns {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: toRem(30);
+		@include adaptiveValue("font-size", 30, 18);
+		width: 100%;
+	}
+
+	// .game__btn
+
+	&__btn {
+		@include adaptiveValue("padding", 20, 10);
+		background-color: var(--bg-light-color-03);
+		border-radius: toRem(8);
+		backdrop-filter: blur(toRem(7));
+		box-shadow:
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15),
+			toRem(7) toRem(7) toRem(10) rgba(0, 0, 0, 0.15);
+		transition: background-color 0.3s;
+		text-align: center;
+
+		@media (any-hover: hover) {
+			&:hover {
+				background-color: var(--grey-color);
+			}
+		}
+	}
+}
+
+@keyframes endAnim {
+	0% {
+		opacity: 0;
+		transform: scale(0.5);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+//=====================================
+.duck {
+	position: absolute;
+	max-width: toRem(100);
+	top: 100%;
+	width: 100%;
+	animation: flyAnim 3s linear forwards;
+	background: transparent;
+	&--stop {
+		animation-play-state: paused;
+		pointer-events: none;
+	}
+	&__none {
+		opacity: 0;
+		animation: none;
+		pointer-events: none;
+	}
+	&__first {
+		transform-origin: center;
+		transform-box: fill-box;
+		animation: duck1Anim 1s infinite alternate ease-in-out;
+	}
+	&__second {
+		transform-origin: center;
+		transform-box: fill-box;
+		opacity: 0;
+		animation: duck2Anim 1s infinite alternate ease-in-out;
+	}
+	&__shot {
+		transform-origin: center;
+		transform-box: fill-box;
+		background: transparent;
+		pointer-events: none;
+	}
+}
+
+@keyframes duck1Anim {
+	0% {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scale(0.92) translateY(-2px);
+	}
+}
+
+@keyframes duck2Anim {
+	0% {
+		opacity: 0;
+		transform: scale(0.92) translateY(2px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes flyAnim {
+	0% {
+		left: 0;
+	}
+
+	100% {
+		left: 100%;
+	}
+}

@@ -1,0 +1,12 @@
+@use "./mixins" as *;
+
+:root {
+	--wight-color: #fff;
+	--dark-color: #1c3e13;
+	--grey-color: #c4cbd7;
+
+	--bg-light-color-01: rgba(255, 255, 255, 0.1);
+	--bg-dark-color-01: rgba(0, 0, 0, 0.349);
+	--bg-light-color-03: rgba(255, 255, 255, 0.357);
+
+}
